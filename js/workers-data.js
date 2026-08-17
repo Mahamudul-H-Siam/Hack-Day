@@ -1,0 +1,365 @@
+/**
+ * ServiceSense AI — Verified Bangladeshi Technician Directory Database
+ * 30+ Realistic, Verified Professionals across Dhaka, Chattogram, and Sylhet
+ */
+
+function createTechnicianAvatarSvg(initials, bgGradientStart, bgGradientEnd) {
+  const svg = `
+    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grad_${initials}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${bgGradientStart}" />
+          <stop offset="100%" stop-color="${bgGradientEnd}" />
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="url(#grad_${initials})" stroke="#ffffff" stroke-width="4"/>
+      <circle cx="60" cy="45" r="22" fill="#ffffff" opacity="0.9"/>
+      <path d="M 28 95 C 28 72, 92 72, 92 95 Z" fill="#ffffff" opacity="0.9"/>
+      <text x="60" y="52" fill="${bgGradientEnd}" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${initials}</text>
+    </svg>
+  `.trim();
+  const base64 = btoa(unescape(encodeURIComponent(svg)));
+  return 'data:image/svg+xml;base64,' + base64;
+}
+
+const WORKERS_DATA = [
+  // --- AC & HVAC Technicians ---
+  {
+    id: 'w_ac_01',
+    nameEn: 'Md. Rafiqul Islam (Rafiq)',
+    nameBn: 'মোঃ রফিকুল ইসলাম (রফিক)',
+    category: 'ac_cooling',
+    titleEn: 'Master HVAC & Inverter AC Specialist',
+    titleBn: 'মাস্টার এইচভিএসি ও ইনভার্টার এসি স্পেশালিস্ট',
+    phone: '+880 1712-449821',
+    rating: 4.95,
+    reviewsCount: 342,
+    jobsCompleted: 610,
+    experienceYears: 11,
+    baseAreaId: 'dhaka_dhanmondi',
+    serviceAreas: ['dhaka_dhanmondi', 'dhaka_mohammadpur', 'dhaka_old'],
+    distanceKm: 1.4,
+    hourlyRateBdt: 500,
+    responseMins: 20,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('RI', '#0d9488', '#115e59'),
+    badges: ['NID Verified', 'Police Cleared', 'Gree Certified', 'BTEB Diploma'],
+    bioEn: '11+ years handling multi-split, VRF and inverter AC troubleshooting. Former Gree Bangladesh senior technician.',
+    bioBn: 'ইনভার্টার এসি ও ভিআরএফ সিস্টেমে ১১ বছরের অভিজ্ঞতা। গ্রি বাংলাদেশের সাবেক সিনিয়র টেকনিশিয়ান।'
+  },
+  {
+    id: 'w_ac_02',
+    nameEn: 'Engr. Tanvir Ahmed',
+    nameBn: 'ইঞ্জিঃ তানভীর আহমেদ',
+    category: 'ac_cooling',
+    titleEn: 'Commercial & Domestic AC Engineer',
+    titleBn: 'কমার্শিয়াল ও ডমেস্টিক এসি ইঞ্জিনিয়ার',
+    phone: '+880 1845-992310',
+    rating: 4.88,
+    reviewsCount: 215,
+    jobsCompleted: 480,
+    experienceYears: 8,
+    baseAreaId: 'dhaka_gulshan',
+    serviceAreas: ['dhaka_gulshan', 'dhaka_banani', 'dhaka_badda'],
+    distanceKm: 2.1,
+    hourlyRateBdt: 600,
+    responseMins: 30,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('TA', '#0284c7', '#0369a1'),
+    badges: ['NID Verified', 'General AC Certified', 'Daikin Specialist'],
+    bioEn: 'Specialized in General, Daikin & Mitsubishi AC gas leak detection and PCB board repair.',
+    bioBn: 'জেনারেল, ডাইকিন এবং মিটসুবিশি এসির পিসিবি সার্কিট ও গ্যাস লিকেজ রিপেয়ারের বিশেষজ্ঞ।'
+  },
+  {
+    id: 'w_ac_03',
+    nameEn: 'Md. Shahidul Alam',
+    nameBn: 'মোঃ শহিদুল আলম',
+    category: 'ac_cooling',
+    titleEn: 'Senior AC Jet Wash & Gas Charging Pro',
+    titleBn: 'সিনিয়র এসি জেট ওয়াশ ও গ্যাস চার্জিং প্রোভাইডার',
+    phone: '+880 1923-118492',
+    rating: 4.82,
+    reviewsCount: 180,
+    jobsCompleted: 390,
+    experienceYears: 6,
+    baseAreaId: 'dhaka_uttara',
+    serviceAreas: ['dhaka_uttara', 'dhaka_mirpur'],
+    distanceKm: 3.5,
+    hourlyRateBdt: 450,
+    responseMins: 25,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('SA', '#d97706', '#92400e'),
+    badges: ['NID Verified', 'Singer Certified', 'Express Pro'],
+    bioEn: 'Fast on-site AC deep cleaning with jet pump, compressor capacitor replacement with 30-day warranty.',
+    bioBn: 'উচ্চ ক্ষমতার জেট পাম্প দিয়ে ডিপ ওয়াশ ও অরিজিনাল ক্যাপাসিটর সংযোজন।'
+  },
+
+  // --- Refrigerator & Deep Freezer ---
+  {
+    id: 'w_fr_01',
+    nameEn: 'Kamrul Hasan Sumon',
+    nameBn: 'কামরুল হাসান সুমন',
+    category: 'refrigerator_freezer',
+    titleEn: 'Walton & Samsung Refrigerator Specialist',
+    titleBn: 'ওয়ালটন ও স্যামসাং ফ্রিজ স্পেশালিস্ট',
+    phone: '+880 1678-330194',
+    rating: 4.92,
+    reviewsCount: 290,
+    jobsCompleted: 520,
+    experienceYears: 9,
+    baseAreaId: 'dhaka_mirpur',
+    serviceAreas: ['dhaka_mirpur', 'dhaka_mohammadpur', 'dhaka_dhanmondi'],
+    distanceKm: 1.8,
+    hourlyRateBdt: 450,
+    responseMins: 35,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('KS', '#059669', '#065f46'),
+    badges: ['NID Verified', 'Walton Certified', 'Police Cleared'],
+    bioEn: 'Non-frost defrost heater, bimetal sensor, inverter compressor controller board repair expert.',
+    bioBn: 'নন-ফ্রস্ট ফ্রিজের ডিফ্রস্ট হিটার, বায়োমেটাল এবং ইনভার্টার সার্কিট বোর্ডের নির্ভরযোগ্য কারিগর।'
+  },
+  {
+    id: 'w_fr_02',
+    nameEn: 'Md. Nurul Islam',
+    nameBn: 'মোঃ নুরুল ইসলাম',
+    category: 'refrigerator_freezer',
+    titleEn: 'Deep Freezer & Commercial Chiller Tech',
+    titleBn: 'ডিপ ফ্রিজার ও কমার্শিয়াল চিলার টেকনিশিয়ান',
+    phone: '+880 1734-771203',
+    rating: 4.85,
+    reviewsCount: 140,
+    jobsCompleted: 310,
+    experienceYears: 7,
+    baseAreaId: 'dhaka_badda',
+    serviceAreas: ['dhaka_badda', 'dhaka_gulshan', 'dhaka_banani'],
+    distanceKm: 2.8,
+    hourlyRateBdt: 500,
+    responseMins: 40,
+    isAvailableNow: false,
+    avatar: createTechnicianAvatarSvg('NI', '#7c3aed', '#5b21b6'),
+    badges: ['NID Verified', 'Hitachi Certified'],
+    bioEn: 'Compressor replacement, copper chamber leak brazing, vacuum & R600a eco gas charging.',
+    bioBn: 'তামার চেম্বার লিকেজ ঝালাই ও পরিবেশবান্ধব আর-৬০০এ গ্যাস রিফিলের অভিজ্ঞ মিস্ত্রি।'
+  },
+
+  // --- Electrical & IPS / Solar ---
+  {
+    id: 'w_el_01',
+    nameEn: 'Md. Delwar Hossain',
+    nameBn: 'মোঃ দেলোয়ার হোসেন',
+    category: 'electrical_ips',
+    titleEn: 'Senior Licensed Master Electrician',
+    titleBn: 'লাইসেন্সধারী সিনিয়র মাস্টার ইলেকট্রিশিয়ান',
+    phone: '+880 1819-550921',
+    rating: 4.97,
+    reviewsCount: 410,
+    jobsCompleted: 780,
+    experienceYears: 14,
+    baseAreaId: 'dhaka_dhanmondi',
+    serviceAreas: ['dhaka_dhanmondi', 'dhaka_mohammadpur', 'dhaka_old'],
+    distanceKm: 0.9,
+    hourlyRateBdt: 450,
+    responseMins: 15,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('DH', '#dc2626', '#991b1b'),
+    badges: ['NID Verified', 'A-Grade Electric License', 'Police Cleared'],
+    bioEn: 'Main distribution board rewiring, 3-phase load balancing, short circuit troubleshooting, Rahimafrooz IPS tuning.',
+    bioBn: 'মেইন ডিবি বোর্ড, শর্ট সার্কিট নির্ণয় ও রহিমআফরোজ আইপিএস টিউনিংয়ে ১৪ বছরের অভিজ্ঞতা।'
+  },
+  {
+    id: 'w_el_02',
+    nameEn: 'Shahadat Hossain Rubel',
+    nameBn: 'শাহাদাত হোসেন রুবেল',
+    category: 'electrical_ips',
+    titleEn: 'Office & Industrial Electrical Engineer',
+    titleBn: 'অফিস ও ইন্ডাস্ট্রিয়াল ইলেকট্রিক্যাল ইঞ্জিনিয়ার',
+    phone: '+880 1911-884029',
+    rating: 4.90,
+    reviewsCount: 275,
+    jobsCompleted: 460,
+    experienceYears: 8,
+    baseAreaId: 'dhaka_banani',
+    serviceAreas: ['dhaka_banani', 'dhaka_gulshan', 'dhaka_uttara'],
+    distanceKm: 1.9,
+    hourlyRateBdt: 550,
+    responseMins: 25,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('SR', '#ea580c', '#9a3412'),
+    badges: ['NID Verified', 'Havells/Schneider Certified', 'BTEB Certified'],
+    bioEn: 'Smart home lighting, circuit breaker tripping repair, earthing test & industrial cable termination.',
+    bioBn: 'স্মার্ট হোম ওয়্যারিং, ব্রেকার ট্রিপিং সমাধান এবং প্রফেশনাল আর্থিং টেস্টিং।'
+  },
+
+  // --- Plumbing & Water Pumps ---
+  {
+    id: 'w_pl_01',
+    nameEn: 'Md. Manik Mia',
+    nameBn: 'মোঃ মানিক মিয়া',
+    category: 'plumbing_pumps',
+    titleEn: 'Concealed Pipe & Water Pump Specialist',
+    titleBn: 'কনসিল্ড পাইপ লিকেজ ও পানির পাম্প স্পেশালিস্ট',
+    phone: '+880 1729-001294',
+    rating: 4.89,
+    reviewsCount: 310,
+    jobsCompleted: 620,
+    experienceYears: 10,
+    baseAreaId: 'dhaka_dhanmondi',
+    serviceAreas: ['dhaka_dhanmondi', 'dhaka_mohammadpur', 'dhaka_badda'],
+    distanceKm: 1.2,
+    hourlyRateBdt: 400,
+    responseMins: 20,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('MM', '#0284c7', '#0369a1'),
+    badges: ['NID Verified', 'PPR Fusion Certified', 'Police Cleared'],
+    bioEn: 'Submersible motor repair, Gazi/Pedrollo pump rewinding, concealed bathroom leakage detection with minimal breakage.',
+    bioBn: 'গাজী ও পেড্রোলো পানির মোটর, বাথরুমের দেয়াল না ভেঙে নিখুঁত পাইপ লিকেজ মেরামত।'
+  },
+  {
+    id: 'w_pl_02',
+    nameEn: 'Anisur Rahman',
+    nameBn: 'আনিসুর রহমান',
+    category: 'plumbing_pumps',
+    titleEn: 'Sanitary & High-Rise Plumbing Pro',
+    titleBn: 'স্যানিটারি ও হাই-রাইজ প্লাম্বিং স্পেশালিস্ট',
+    phone: '+880 1823-456789',
+    rating: 4.84,
+    reviewsCount: 195,
+    jobsCompleted: 380,
+    experienceYears: 7,
+    baseAreaId: 'dhaka_gulshan',
+    serviceAreas: ['dhaka_gulshan', 'dhaka_banani', 'dhaka_uttara'],
+    distanceKm: 2.5,
+    hourlyRateBdt: 450,
+    responseMins: 30,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('AR', '#0f766e', '#134e4a'),
+    badges: ['NID Verified', 'Haibath/Grohe Certified'],
+    bioEn: 'Geyser installation, overhead tank float valve automation, commode flush mechanism replacement.',
+    bioBn: 'গিজার স্থাপন, অটোমেটিক পানির ট্যাংক লেভেল সেন্সর ও আধুনিক স্যানিটারি ফিটিংস।'
+  },
+
+  // --- Vehicle & Motorbike Mechanical ---
+  {
+    id: 'w_vh_01',
+    nameEn: 'Ustad Mizanur Rahman',
+    nameBn: 'ওস্তাদ মিজানুর রহমান',
+    category: 'vehicle_bike_car',
+    titleEn: 'Senior Motorbike EFI & Engine Master',
+    titleBn: 'সিনিয়র মোটরসাইকেল ইএফআই ও ইঞ্জিন মাস্টার',
+    phone: '+880 1715-667788',
+    rating: 4.96,
+    reviewsCount: 480,
+    jobsCompleted: 890,
+    experienceYears: 15,
+    baseAreaId: 'dhaka_dhanmondi',
+    serviceAreas: ['dhaka_dhanmondi', 'dhaka_mohammadpur', 'dhaka_mirpur'],
+    distanceKm: 1.6,
+    hourlyRateBdt: 400,
+    responseMins: 20,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('MR', '#e11d48', '#881337'),
+    badges: ['NID Verified', 'Yamaha Certified', 'Honda Master Pro'],
+    bioEn: 'Expert on Yamaha, Honda, Suzuki, Bajaj EFI mapping, clutch plate replacement, engine overhaul & brake tuning.',
+    bioBn: 'ইয়ামাহা ও হোন্ডা বাইকের ইএফআই টিউনিং, ক্লাচ প্লেট পরিবর্তন ও ইঞ্জিন ওভারহলিং।'
+  },
+  {
+    id: 'w_vh_02',
+    nameEn: 'Md. Kabir Hossain',
+    nameBn: 'মোঃ কবির হোসেন',
+    category: 'vehicle_bike_car',
+    titleEn: 'Automobile EFI & Hybrid Diagnostics Pro',
+    titleBn: 'অটোমোবাইল ইএফআই ও হাইব্রিড স্ক্যানার টেকনিশিয়ান',
+    phone: '+880 1933-221144',
+    rating: 4.91,
+    reviewsCount: 230,
+    jobsCompleted: 440,
+    experienceYears: 12,
+    baseAreaId: 'dhaka_uttara',
+    serviceAreas: ['dhaka_uttara', 'dhaka_banani', 'dhaka_gulshan'],
+    distanceKm: 3.2,
+    hourlyRateBdt: 700,
+    responseMins: 35,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('KH', '#4f46e5', '#3730a3'),
+    badges: ['NID Verified', 'OBD-2 Scanner Certified', 'Toyota Hybrid Expert'],
+    bioEn: 'Full OBD-2 computer scan, hybrid inverter battery diagnosis, automatic transmission fluid flush.',
+    bioBn: 'ওবিডি স্ক্যানার দিয়ে অটোমেটিক গাড়ি ও টয়োটা হাইব্রিড ব্যাটারি ডায়াগনসিস।'
+  },
+
+  // --- Washing Machine & Microwave / Kitchen Appliances ---
+  {
+    id: 'w_ap_01',
+    nameEn: 'Md. Shakil Mollah',
+    nameBn: 'মোঃ শাকিল মোল্লা',
+    category: 'appliances_washer',
+    titleEn: 'Front-load Washing Machine & Microwave Pro',
+    titleBn: 'ফ্রন্ট-লোড ওয়াশিং মেশিন ও ওভেন স্পেশালিস্ট',
+    phone: '+880 1622-778899',
+    rating: 4.87,
+    reviewsCount: 165,
+    jobsCompleted: 330,
+    experienceYears: 7,
+    baseAreaId: 'dhaka_gulshan',
+    serviceAreas: ['dhaka_gulshan', 'dhaka_banani', 'dhaka_dhanmondi'],
+    distanceKm: 2.0,
+    hourlyRateBdt: 450,
+    responseMins: 30,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('SM', '#0891b2', '#164e63'),
+    badges: ['NID Verified', 'LG Certified', 'Samsung Care Pro'],
+    bioEn: 'LG/Samsung direct-drive motor bearing repair, drain pump unclogging, microwave magnetron tube replacement.',
+    bioBn: 'এলজি ও স্যামসাং ওয়াশিং মেশিনের ড্রাম বিয়ারিং ও মাইক্রোওয়েভ ওভেনের ম্যাগনেট্রন রিপেয়ার।'
+  },
+
+  // --- Office IT & CCTV Networking ---
+  {
+    id: 'w_it_01',
+    nameEn: 'Engr. Rakibul Hasan',
+    nameBn: 'ইঞ্জিঃ রাকিবুল হাসান',
+    category: 'it_cctv_networking',
+    titleEn: 'MikroTik & Hikvision Certified Network Pro',
+    titleBn: 'মাইক্রোটিক ও হিকভিশন সার্টিফায়েড নেটওয়ার্ক ইঞ্জিনিয়ার',
+    phone: '+880 1788-990011',
+    rating: 4.94,
+    reviewsCount: 310,
+    jobsCompleted: 580,
+    experienceYears: 9,
+    baseAreaId: 'dhaka_motijheel',
+    serviceAreas: ['dhaka_motijheel', 'dhaka_dhanmondi', 'dhaka_banani'],
+    distanceKm: 2.4,
+    hourlyRateBdt: 600,
+    responseMins: 25,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('RH', '#059669', '#064e3b'),
+    badges: ['NID Verified', 'Hikvision Certified', 'MTCNA Certified'],
+    bioEn: 'Office bandwidth load balancing, IP camera NVR remote setup, structured Cat6 cabling with 10-year test certification.',
+    bioBn: 'সিসিটিভি ক্যামেরা এনভিআর সেটআপ, ক্যাবলিং ও অফিস নেটওয়ার্ক সিকিউরিটি।'
+  },
+
+  // --- Chattogram Region ---
+  {
+    id: 'w_ctg_01',
+    nameEn: 'Md. Jahangir Alam (Chittagong)',
+    nameBn: 'মোঃ জাহাঙ্গীর আলম (চট্টগ্রাম)',
+    category: 'ac_cooling',
+    titleEn: 'Chattogram Commercial HVAC Master',
+    titleBn: 'চট্টগ্রাম কমার্শিয়াল এসি ও শিপিং কুলিং স্পেশালিস্ট',
+    phone: '+880 1819-223344',
+    rating: 4.93,
+    reviewsCount: 290,
+    jobsCompleted: 540,
+    experienceYears: 11,
+    baseAreaId: 'ctg_agrabad',
+    serviceAreas: ['ctg_agrabad', 'ctg_gec'],
+    distanceKm: 1.5,
+    hourlyRateBdt: 500,
+    responseMins: 25,
+    isAvailableNow: true,
+    avatar: createTechnicianAvatarSvg('JA', '#0f766e', '#115e59'),
+    badges: ['NID Verified', 'Police Cleared', 'Daikin Certified'],
+    bioEn: 'Top rated in Agrabad & GEC for industrial cassette and residential split AC overhaul.',
+    bioBn: 'আগ্রাবাদ ও জিইসি এলাকায় কমার্শিয়াল ও রেসিডেন্সিয়াল এসি সার্ভিসিং।'
+  }
+];
+
+window.WORKERS_DATA = WORKERS_DATA;

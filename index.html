@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ServiceSense AI — AI-Powered Service Advisor for Bangladesh</title>
+  <meta name="description" content="AI-powered diagnostic service advisor and verified technician matching platform for Bangladesh. Instant multimodal problem diagnosis, fair BDT price estimates, and trusted pros.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d9488'/><text y='70' font-size='60' x='20'>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" onclick="App.switchTab('ai_diag'); return false;">
+        <div class="brand-icon-wrapper">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          ServiceSense <span class="highlight-ai">AI</span> <span class="brand-badge">BD</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Menu -->
+      <ul class="nav-menu">
+        <li>
+          <button class="nav-item-btn active" data-tab="ai_diag" onclick="App.switchTab('ai_diag')">
+            <span data-i18n="tabAiDiag">AI Advisor</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="wizard" onclick="App.switchTab('wizard')">
+            <span data-i18n="tabSymptomWizard">Symptom Guide</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="price_index" onclick="App.switchTab('price_index')">
+            <span data-i18n="tabPriceIndex">Market Rates (৳)</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="pros" onclick="App.switchTab('pros')">
+            <span data-i18n="tabFindPros">Verified Pros</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-item-btn" data-tab="tracker" onclick="App.switchTab('tracker')">
+            <span data-i18n="tabTracker">Live Tracker</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Header Controls: Location, Language, Key, Theme -->
+      <div class="header-actions">
+        <!-- Location Picker -->
+        <div class="location-selector" title="Selected Service City & Zone">
+          <span style="font-size: 0.9rem;">📍</span>
+          <select id="locationSelect" class="location-select"></select>
+        </div>
+
+        <!-- Language Switcher (EN / বাংলা) -->
+        <button id="btnLangToggle" class="btn-icon btn-lang" onclick="I18N.setLang(I18N.currentLang === 'en' ? 'bn' : 'en')" title="Switch Language (English / বাংলা)">
+          বাংলা
+        </button>
+
+        <!-- Gemini API Key Modal Trigger -->
+        <button id="btnKeySettings" class="btn-key-settings" onclick="App.openApiKeyModal()" title="Gemini AI Configuration">
+          <span class="status-dot"></span>
+          <span id="apiKeyStatusText">Gemini AI</span>
+        </button>
+
+        <!-- Theme Toggle (Dark / Light) -->
+        <button id="btnThemeToggle" class="btn-icon" onclick="App.toggleTheme()" title="Toggle Dark/Light Mode">
+          🌓
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- ============================================================ -->
+    <!-- VIEW 1: AI Multimodal Diagnostic Hub (Main)                  -->
+    <!-- ============================================================ -->
+    <section id="section_ai_diag" class="view-section active">
+      
+      <!-- Hero Header -->
+      <div class="hero-section">
+        <div class="hero-header">
+          <div class="hero-pill" data-i18n="heroPill">
+            ⚡ Powered by Google Gemini Multimodal AI
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">
+            Instant Problem Diagnosis & <span class="highlight">Verified Service Matching</span>
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Describe the issue or upload a photo of your AC, fridge, vehicle, or electrical system. Get instant technical root cause, fair Bangladesh price estimates, and top-rated verified technicians.
+          </p>
+        </div>
+
+        <!-- Main Diagnostic Card -->
+        <div class="diagnostic-card">
+          <div class="diagnostic-card-header">
+            <div class="diag-title-pill">
+              <span>🛠️</span>
+              <span>AI Service Problem Diagnosis</span>
+            </div>
+            <div class="ai-engine-info">
+              <span>✨</span>
+              <span>Gemini Multimodal Active</span>
+            </div>
+          </div>
+
+          <!-- Diagnostic Inputs: Left Dropzone | Right Textarea -->
+          <div class="diag-grid">
+            
+            <!-- Left: Photo Upload Dropzone -->
+            <div class="upload-zone" id="photoDropzone">
+              <input type="file" id="fileUploadInput" accept="image/*" style="display: none;" />
+              
+              <div id="uploadZoneDefault">
+                <div class="upload-icon-circle">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="upload-title" data-i18n="photoUploadTitle">Upload or Drop Photo of the Problem</div>
+                <div class="upload-sub" data-i18n="photoUploadSub">Supports JPG, PNG, WEBP (Max 10MB)</div>
+                
+                <div class="upload-actions-bar">
+                  <button type="button" class="btn-upload-sub" onclick="App.triggerCameraSnapshot(); event.stopPropagation();">
+                    📷 <span data-i18n="btnCamera">Take Photo</span>
+                  </button>
+                  <button type="button" class="btn-upload-sub" onclick="App.applyPreset('ac_not_cooling'); event.stopPropagation();">
+                    ✨ <span data-i18n="btnPresets">Try Sample Preset</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Uploaded / Preset Preview Container -->
+              <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
+                <img id="imagePreviewImg" class="image-preview-img" src="" alt="Problem Preview" />
+                <div class="image-preview-overlay">
+                  <span id="imagePreviewName" class="image-preview-name">Photo</span>
+                  <button type="button" class="btn-remove-image" onclick="App.clearImageUpload(); event.stopPropagation();" data-i18n="removePhoto">
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Text Description & Category -->
+            <div class="text-input-group">
+              <div class="input-label-row">
+                <label for="problemDescription" class="input-label" data-i18n="problemDescLabel">
+                  Describe the issue (English, বাংলা, or Banglish):
+                </label>
+              </div>
+
+              <div class="textarea-wrapper">
+                <textarea id="problemDescription" class="problem-textarea" 
+                  data-i18n="problemDescPlaceholder"
+                  placeholder="e.g., The AC compressor starts with a clicking sound, runs for 2 minutes, but room is not getting cold..."></textarea>
+                
+                <!-- Speech-to-Text Button -->
+                <button type="button" id="voiceInputBtn" class="voice-btn-corner" onclick="App.toggleVoiceInput()" title="Voice Input in Bangla / English">
+                  🎙️
+                </button>
+              </div>
+
+              <!-- Category Dropdown -->
+              <div class="category-quick-select">
+                <select id="categorySelect" class="category-dropdown">
+                  <option value="" data-i18n="autoDetectCat">✨ Auto-Detect Category with AI</option>
+                  <option value="ac_cooling">❄️ AC & Cooling Solutions</option>
+                  <option value="electrical_ips">⚡ Electrical & IPS / Solar</option>
+                  <option value="plumbing_pumps">🔧 Plumbing & Water Motors</option>
+                  <option value="refrigerator_freezer">🧊 Refrigerator & Deep Freezer</option>
+                  <option value="appliances_washer">🧺 Washing Machine & Microwave</option>
+                  <option value="vehicle_bike_car">🚗 Car & Motorbike Mechanics</option>
+                  <option value="generator_commercial">⚙️ Generator & Commercial Equipment</option>
+                  <option value="it_cctv_networking">📹 Office IT, Router & CCTV</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 1-Click Preloaded Bangladesh Test Scenarios -->
+          <div class="presets-container">
+            <div class="presets-label">
+              <span>⚡</span>
+              <span data-i18n="quickScenariosLabel">Try 1-Click Test Scenarios:</span>
+            </div>
+            <div id="presetChipsContainer" class="preset-chips-row"></div>
+          </div>
+
+          <!-- Submit Analysis Action Bar -->
+          <div class="analyze-action-bar">
+            <div class="ai-engine-info">
+              <span>🛡️</span>
+              <span>100% Free Preliminary Diagnosis • Bangladesh Market Calibrated</span>
+            </div>
+            <button type="button" id="btnSubmitAnalyze" class="btn-primary btn-analyze-submit" onclick="App.runAiDiagnosis()">
+              <span>✨</span>
+              <span data-i18n="btnAnalyze">Analyze Problem with AI</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- AI DIAGNOSTIC RESULTS SECTION (Dynamic)                      -->
+      <!-- ============================================================ -->
+      <div id="resultsSection" class="results-section">
+        
+        <!-- Results Header Banner -->
+        <div class="results-header-banner">
+          <div class="results-title-group">
+            <h2 id="diagIssueTitle">Comprehensive Technical Diagnosis</h2>
+            <p id="diagCategorySubtitle">AC & Cooling Specialist Needed</p>
+          </div>
+          <div class="results-badge-group">
+            <span id="diagUrgencyBadge" class="urgency-badge medium">Medium Urgency</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Results Grid: Left Diagnostics | Right Worker Matches -->
+        <div class="results-layout-grid">
+          
+          <!-- Left Column: Diagnostic Breakdown -->
+          <div class="diag-breakdown-card">
+            
+            <!-- Safety Precaution Alert -->
+            <div class="safety-alert-box">
+              <div class="safety-icon">⚠️</div>
+              <div>
+                <div style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.15rem;" data-i18n="safetyAlertHeader">Safety Precaution & Immediate Action</div>
+                <div id="diagSafetyText" style="font-size: 0.875rem; line-height: 1.45;">Turn off the appliance from circuit breaker.</div>
+              </div>
+            </div>
+
+            <!-- Price Estimate Big Box -->
+            <div class="price-estimate-box">
+              <div class="price-estimate-header">
+                <span class="price-label" data-i18n="estPriceHeader">Transparent Estimated Price Range</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Dhaka Market Baseline</span>
+              </div>
+              <div id="diagPriceRange" class="price-big-range">
+                <span class="price-currency">৳</span> 1,200 – 2,800
+              </div>
+              <div id="diagCostBreakdownList" class="price-breakdown-list"></div>
+            </div>
+
+            <!-- Structured Job Description / Scope of Work -->
+            <div class="job-scope-box">
+              <div class="job-scope-title">
+                <span data-i18n="jobScopeHeader">Structured Job Description for Technician</span>
+                <button type="button" class="btn-copy-scope" onclick="App.copyJobScope()" data-i18n="btnCopyScope">
+                  Copy Scope
+                </button>
+              </div>
+              <ul id="diagJobScopeList" class="scope-checklist"></ul>
+            </div>
+
+            <!-- Questions to ask technician -->
+            <div style="background: var(--bg-card-secondary); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);">
+              <h4 style="margin-bottom: 0.65rem; font-size: 0.95rem;" data-i18n="questionsHeader">
+                Questions to Ask the Technician on Arrival:
+              </h4>
+              <ul id="diagQuestionsList" style="list-style: none; padding: 0; margin: 0; font-size: 0.85rem; color: var(--text-secondary);"></ul>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Ranked Verified Technicians -->
+          <div class="workers-column">
+            <div class="workers-column-header">
+              <h3 data-i18n="matchedWorkersHeader">Recommended Verified Technicians</h3>
+              <span id="workersCountBadge" class="workers-count-badge">5 Verified Pros</span>
+            </div>
+
+            <!-- Sort Controls -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <button class="badge-tag" style="cursor: pointer;" onclick="App.renderWorkerRecommendations(App.latestDiagnosis, 'match')">
+                ★ Best Match
+              </button>
+              <button class="badge-tag" style="cursor: pointer;" onclick="App.renderWorkerRecommendations(App.latestDiagnosis, 'distance')">
+                📍 Nearest
+              </button>
+              <button class="badge-tag" style="cursor: pointer;" onclick="App.renderWorkerRecommendations(App.latestDiagnosis, 'rating')">
+                ⭐ Top Rated
+              </button>
+              <button class="badge-tag" style="cursor: pointer;" onclick="App.renderWorkerRecommendations(App.latestDiagnosis, 'price')">
+                ৳ Lowest Cost
+              </button>
+            </div>
+
+            <!-- List of Ranked Workers -->
+            <div id="recommendedWorkersList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 2: Interactive Symptom Decision Tree Wizard             -->
+    <!-- ============================================================ -->
+    <section id="section_wizard" class="view-section">
+      <div class="wizard-box">
+        <div id="wizardContainer"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 3: Bangladesh Transparent Market Price Index            -->
+    <!-- ============================================================ -->
+    <section id="section_price_index" class="view-section">
+      <div class="price-index-header">
+        <h2 data-i18n="priceIndexTitle">Bangladesh Transparent Service Pricing</h2>
+        <p data-i18n="priceIndexSub">Verified standard rates across Dhaka, Chittagong, and major cities to prevent overcharging</p>
+      </div>
+
+      <!-- Search and Filter Bar -->
+      <div class="price-search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon-pos">🔍</span>
+          <input type="text" id="priceSearchInput" class="search-input" 
+            data-i18n="searchPricePlaceholder"
+            placeholder="Search service (e.g., AC Master Service, Gas Refill, Water Motor rewiring)..." />
+        </div>
+        <select id="priceCatFilter" class="category-dropdown" style="max-width: 240px;">
+          <option value="all">All Service Categories</option>
+          <option value="ac_cooling">❄️ AC & Cooling</option>
+          <option value="electrical_ips">⚡ Electrical & IPS</option>
+          <option value="plumbing_pumps">🔧 Plumbing & Pumps</option>
+          <option value="refrigerator_freezer">🧊 Fridge & Deep Freezer</option>
+          <option value="vehicle_bike_car">🚗 Vehicle & Bike</option>
+        </select>
+      </div>
+
+      <!-- Price Table Card -->
+      <div class="price-table-card">
+        <div id="priceTableContainer"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 4: Verified Technician Directory & Marketplace          -->
+    <!-- ============================================================ -->
+    <section id="section_pros" class="view-section">
+      <div class="price-index-header">
+        <h2 data-i18n="tabFindPros">Verified Technicians Directory</h2>
+        <p>Browse NID-verified, background-checked and brand-certified technicians across Bangladesh</p>
+      </div>
+
+      <div id="allProsDirectory" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- VIEW 5: Live Order Dispatch Tracker & Digital Warranty       -->
+    <!-- ============================================================ -->
+    <section id="section_tracker" class="view-section">
+      <div id="trackerContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Booking Modal                                         -->
+  <!-- ============================================================ -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="bookingModalTitle">Confirm Service Booking</h3>
+        <button type="button" class="modal-close-btn" onclick="document.getElementById('bookingModal').classList.remove('open')">✕</button>
+      </div>
+      <div id="bookingModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL: Gemini API Key & Model Configuration                 -->
+  <!-- ============================================================ -->
+  <div id="apiKeyModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>⚡ Google Gemini AI Configuration</h3>
+        <button type="button" class="modal-close-btn" onclick="document.getElementById('apiKeyModal').classList.remove('open')">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <p style="font-size: 0.875rem;">
+          ServiceSense AI uses Google Gemini Multimodal AI to diagnose uploaded photos and Bangla/English problem descriptions.
+        </p>
+
+        <div>
+          <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
+            Gemini API Key (Google AI Studio):
+          </label>
+          <input type="password" id="apiKeyInput" class="search-input" placeholder="AIzaSy..." />
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.25rem;">
+            Get a free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Saved only in your browser's localStorage.
+          </span>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
+            Gemini Model:
+          </label>
+          <select id="apiModelSelect" class="category-dropdown" style="width: 100%;">
+            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Fastest, Highly Recommended)</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Standard Multimodal)</option>
+            <option value="gemini-1.5-pro">Gemini 1.5 Pro (Deep Engineering Analysis)</option>
+          </select>
+        </div>
+
+        <div style="background: var(--bg-card-secondary); padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.8rem;">
+          💡 <strong>Tip:</strong> If no API key is supplied, ServiceSense AI seamlessly runs using its built-in Bangladesh Domain Expert Diagnostic Engine with instant responses.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="document.getElementById('apiKeyModal').classList.remove('open')">Cancel</button>
+        <button type="button" class="btn-primary" onclick="App.saveApiKeySettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack Container -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="margin-bottom: 0.75rem;">ServiceSense <span class="highlight-ai">AI</span></div>
+          <p data-i18n="footerTagline">
+            Empowering households, vehicle owners & businesses across Bangladesh with AI transparency, fair pricing, and verified skilled technicians.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Top Services</div>
+          <ul class="footer-links">
+            <li><a href="#" onclick="App.applyPreset('ac_not_cooling'); return false;">AC Repair & Gas Refill</a></li>
+            <li><a href="#" onclick="App.applyPreset('refrigerator_frost_issue'); return false;">Refrigerator Servicing</a></li>
+            <li><a href="#" onclick="App.applyPreset('bathroom_pipe_leak'); return false;">Plumbing & Water Motors</a></li>
+            <li><a href="#" onclick="App.applyPreset('office_db_spark'); return false;">Electrical & IPS Repairs</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Coverage Zones</div>
+          <ul class="footer-links">
+            <li><a href="#">Dhaka North (Gulshan, Uttara, Banani)</a></li>
+            <li><a href="#">Dhaka South (Dhanmondi, Old Dhaka)</a></li>
+            <li><a href="#">Chattogram (Agrabad, GEC)</a></li>
+            <li><a href="#">Sylhet (Zindabazar)</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Safety & Verification</div>
+          <p style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+            Every technician passes NID verification, BMET/BTEB trade credential checks, and police clearance verification.
+          </p>
+          <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            <span class="badge-tag verified">✓ NID Verified</span>
+            <span class="badge-tag verified">✓ Police Cleared</span>
+            <span class="badge-tag verified">✓ 30-Day Warranty</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div data-i18n="footerRights">© 2026 ServiceSense AI Bangladesh. All rights reserved.</div>
+        <div>Built with Google Gemini Multimodal AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts Loading Order -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/presets-data.js"></script>
+  <script src="js/workers-data.js"></script>
+  <script src="js/fallback-engine.js"></script>
+  <script src="js/gemini-advisor.js"></script>
+  <script src="js/worker-matcher.js"></script>
+  <script src="js/symptom-wizard.js"></script>
+  <script src="js/price-index.js"></script>
+  <script src="js/booking-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
