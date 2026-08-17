@@ -59,6 +59,11 @@
             <span data-i18n="tabTracker">Live Tracker</span>
           </button>
         </li>
+        <li>
+          <button class="nav-item-btn" data-tab="join_pro" onclick="App.switchTab('join_pro')">
+            <span data-i18n="tabJoinPro">Become a Pro</span>
+          </button>
+        </li>
       </ul>
 
       <!-- Header Controls: Location, Language, Key, Theme -->
@@ -154,6 +159,7 @@
               <!-- Uploaded / Preset Preview Container -->
               <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
                 <img id="imagePreviewImg" class="image-preview-img" src="" alt="Problem Preview" />
+                <div id="annotationMarkerPin" class="image-annotation-pin" style="display: none; top: 50%; left: 50%;"></div>
                 <div class="image-preview-overlay">
                   <span id="imagePreviewName" class="image-preview-name">Photo</span>
                   <button type="button" class="btn-remove-image" onclick="App.clearImageUpload(); event.stopPropagation();" data-i18n="removePhoto">
@@ -381,11 +387,70 @@
       <div id="trackerContainer"></div>
     </section>
 
+    <!-- ============================================================ -->
+    <!-- VIEW 6: Technician Onboarding Hub ("Become a Pro")           -->
+    <!-- ============================================================ -->
+    <section id="section_join_pro" class="view-section">
+      <div class="wizard-box">
+        <div class="price-index-header" style="margin-bottom: 1.5rem;">
+          <h2>🤝 Join ServiceSense AI as a Verified Technician</h2>
+          <p>Earn ৳35,000 – ৳80,000+ per month with flexible jobs in your Dhaka/CTG neighborhood</p>
+        </div>
+
+        <form id="proRegistrationForm" onsubmit="App.handleProRegistration(event)" style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Full Name (বাংলা বা English):</label>
+              <input type="text" class="search-input" required placeholder="e.g. Md. Sumon Hossain" />
+            </div>
+            <div>
+              <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Mobile Number (+880):</label>
+              <input type="tel" class="search-input" required placeholder="017XXXXXXXX" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Primary Trade Specialization:</label>
+              <select class="category-dropdown" style="width: 100%;" required>
+                <option value="ac_cooling">❄️ AC & HVAC Specialist</option>
+                <option value="electrical_ips">⚡ Master Electrician & IPS</option>
+                <option value="plumbing_pumps">🔧 Plumbing & Water Motors</option>
+                <option value="refrigerator_freezer">🧊 Refrigerator Technician</option>
+                <option value="vehicle_bike_car">🚗 Bike & Car Mechanic</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">Primary Service Zone:</label>
+              <select class="category-dropdown" style="width: 100%;" required>
+                <option value="dhaka_dhanmondi">Dhanmondi / Mohammadpur, Dhaka</option>
+                <option value="dhaka_gulshan">Gulshan / Banani, Dhaka</option>
+                <option value="dhaka_uttara">Uttara, Dhaka</option>
+                <option value="dhaka_mirpur">Mirpur, Dhaka</option>
+                <option value="ctg_agrabad">Agrabad, Chattogram</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;">National ID (NID) Number for Verification:</label>
+            <input type="text" class="search-input" required placeholder="Smart NID 10-digit or 17-digit number" />
+          </div>
+
+          <div style="background: var(--primary-50); border: 1px solid var(--primary-200); padding: 1rem; border-radius: var(--radius-md); font-size: 0.825rem; color: var(--primary-900);">
+            🛡️ <strong>Verification Steps:</strong> After submitting, our Dhaka team will verify your NID, trade certificate, and police record within 24 hours.
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-top: 0.5rem; align-self: flex-start;">
+            🚀 Apply as Verified Technician
+          </button>
+        </form>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ============================================================ -->
-  <!-- MODAL: Booking Modal                                         -->
-  <!-- ============================================================ -->
+  <!-- Modals -->
   <div id="bookingModal" class="modal-overlay">
     <div class="modal-container">
       <div class="modal-header">
@@ -396,9 +461,6 @@
     </div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- MODAL: Gemini API Key & Model Configuration                 -->
-  <!-- ============================================================ -->
   <div id="apiKeyModal" class="modal-overlay">
     <div class="modal-container">
       <div class="modal-header">
@@ -442,7 +504,6 @@
     </div>
   </div>
 
-  <!-- Toast Stack Container -->
   <div id="toastStack" class="toast-stack"></div>
 
   <!-- Site Footer -->

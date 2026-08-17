@@ -1,10 +1,12 @@
 /**
  * ServiceSense AI — Booking Engine, Live Dispatch Simulation & Digital Warranty Generator
+ * Feature extensions: Live Technician Chat & Digital Invoice Modal
  */
 
 const BookingEngine = {
   currentJob: null,
   trackerInterval: null,
+  chatMessages: [],
 
   /**
    * Initialize a booking with a selected technician and diagnosis
@@ -103,13 +105,17 @@ const BookingEngine = {
       address: address,
       phone: phone,
       timeSlot: timeSlot,
-      status: 'dispatched', // dispatched -> arrived -> in_progress -> completed
-      stepIndex: 1,
+      status: 'dispatched',
+      stepIndex: 2,
       estimatedArrivalMins: 25,
       totalEstBdt: worker.hourlyRateBdt + 400
     };
 
     this.currentJob = job;
+    this.chatMessages = [
+      { sender: 'pro', text: I18N.currentLang === 'bn' ? `আসসালামু আলাইকুম! আমি ${worker.nameBn}। আমি আপনার লোকেশনে রওনা হয়েছি।` : `Assalamu Alaikum! This is ${worker.nameEn}. I am en route to your location.` }
+    ];
+
     document.getElementById('bookingModal').classList.remove('open');
 
     if (window.App) {
@@ -207,7 +213,7 @@ const BookingEngine = {
           </div>
         </div>
 
-        <!-- Right Side: Assigned Technician Card & Digital Warranty -->
+        <!-- Right Side: Assigned Technician Card, Live Chat & Digital Warranty -->
         <div>
           <div class="diag-breakdown-card" style="margin-bottom: 1.5rem;">
             <h4 style="margin-bottom: 0.5rem;">${lang === 'bn' ? 'নিযুক্ত ভেরিফায়েড টেকনিশিয়ান:' : 'Assigned Service Pro:'}</h4>
@@ -224,6 +230,25 @@ const BookingEngine = {
               <a href="tel:${worker.phone}" class="btn-primary" style="flex: 1; font-size: 0.85rem;">
                 📞 ${lang === 'bn' ? 'কল করুন' : 'Call Pro'} (${worker.phone})
               </a>
+            </div>
+          </div>
+
+          <!-- Live Interactive Chat Drawer -->
+          <div class="chat-drawer-box">
+            <div class="chat-drawer-header">
+              <span>💬 ${lang === 'bn' ? 'টেকনিশিয়ান লাইভ চ্যাট' : 'Direct Pro Chat'}</span>
+              <span style="font-size: 0.75rem; color: var(--success-600);">● Online</span>
+            </div>
+            <div id="chatMessagesScroll" class="chat-messages-scroll">
+              ${this.chatMessages.map(msg => `
+                <div class="chat-bubble ${msg.sender}">${msg.text}</div>
+              `).join('')}
+            </div>
+
+            <div class="chat-quick-replies">
+              <span class="chip-quick-reply" onclick="BookingEngine.sendChatMessage('${lang === 'bn' ? 'আপনি এখন কোথায় আছেন?' : 'Where are you right now?'}')">${lang === 'bn' ? 'কোথায় আছেন?' : 'Where are you?'}</span>
+              <span class="chip-quick-reply" onclick="BookingEngine.sendChatMessage('${lang === 'bn' ? 'গেট দিয়ে ঢোকার আগে ফোন দিয়েন।' : 'Please call before gate entry.'}')">${lang === 'bn' ? 'গেটে কল দিন' : 'Call at gate'}</span>
+              <span class="chip-quick-reply" onclick="BookingEngine.sendChatMessage('${lang === 'bn' ? 'গ্যাস কি সাথে এনেছেন?' : 'Did you bring spare parts?'}')">${lang === 'bn' ? 'পার্টস সাথে আছে?' : 'Brought parts?'}</span>
             </div>
           </div>
 
@@ -250,6 +275,24 @@ const BookingEngine = {
     this._drawCanvasMap();
   },
 
+  sendChatMessage(text) {
+    if (!text || !this.currentJob) return;
+    const lang = I18N.currentLang || 'en';
+
+    this.chatMessages.push({ sender: 'user', text });
+    this.renderTrackerView();
+
+    // Auto respond from technician after short delay
+    setTimeout(() => {
+      let reply = lang === 'bn' ? 'জি ভাই, আমি কাছাকাছি পৌঁছাচ্ছি। ৫ মিনিটের মধ্যে আসছি।' : 'Yes sir, I am almost there. Reaching in 5 minutes.';
+      if (text.includes('গেট') || text.includes('gate')) {
+        reply = lang === 'bn' ? 'ঠিক আছে ভাই, গেটে এসে কল দিচ্ছি।' : 'Sure, I will call you as soon as I arrive at the main gate.';
+      }
+      this.chatMessages.push({ sender: 'pro', text: reply });
+      this.renderTrackerView();
+    }, 1200);
+  },
+
   _getStatusLabel(stepIndex, lang) {
     if (stepIndex === 1) return lang === 'bn' ? 'অর্ডার গ্রহণ হয়েছে' : 'Order Received';
     if (stepIndex === 2) return lang === 'bn' ? 'টেকনিশিয়ান রওনা হয়েছেন' : 'Dispatched / En Route';
@@ -263,11 +306,9 @@ const BookingEngine = {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Draw simulated Dhaka street grid
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Roads
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = 14;
     ctx.beginPath();
@@ -275,14 +316,12 @@ const BookingEngine = {
     ctx.bezierCurveTo(180, 40, 320, 180, 540, 110);
     ctx.stroke();
 
-    // Road dashed center line
     ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 8]);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Destination Pin (User Home)
     ctx.fillStyle = '#ef4444';
     ctx.beginPath();
     ctx.arc(540, 110, 12, 0, Math.PI * 2);
@@ -291,7 +330,6 @@ const BookingEngine = {
     ctx.font = 'bold 10px sans-serif';
     ctx.fillText('HOME', 525, 90);
 
-    // Moving Pro Pin (Calculate position based on step)
     const step = this.currentJob ? this.currentJob.stepIndex : 1;
     let proX = 60;
     let proY = 110;
@@ -327,7 +365,6 @@ const BookingEngine = {
 
   startSimulation() {
     if (this.trackerInterval) clearInterval(this.trackerInterval);
-    // Auto advance every 12 seconds for lively demo feel
     this.trackerInterval = setInterval(() => {
       if (this.currentJob && this.currentJob.stepIndex < 4) {
         this.currentJob.stepIndex += 1;

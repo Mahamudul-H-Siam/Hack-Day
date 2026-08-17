@@ -1,6 +1,6 @@
 /**
  * ServiceSense AI — Core Application Controller
- * Handles UI events, multimodal diagnosis execution, speech-to-text, and view state.
+ * Handles UI events, multimodal diagnosis execution, image annotation pins, speech-to-text, and view state.
  */
 
 const App = {
@@ -12,6 +12,7 @@ const App = {
   latestDiagnosis: null,
   speechRecognition: null,
   isRecordingVoice: false,
+  annotationPinPos: null,
 
   init() {
     this.loadSavedPreferences();
@@ -22,26 +23,21 @@ const App = {
     I18N.setLang(localStorage.getItem(CONFIG.STORAGE_KEYS.LANGUAGE) || 'en');
     this.updateApiKeyStatusUI();
 
-    // Default price table render
     if (window.PriceIndex) {
       window.PriceIndex.renderPriceTable('priceTableContainer', 'all', '');
     }
 
-    // Default wizard step render
     if (window.SymptomWizard) {
       window.SymptomWizard.renderWizard('wizardContainer');
     }
 
-    // Render technician directory in Pro Tab
     this.renderTechnicianDirectory();
   },
 
   loadSavedPreferences() {
-    // Theme
     const savedTheme = localStorage.getItem(CONFIG.STORAGE_KEYS.THEME) || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
 
-    // Location
     const savedLoc = localStorage.getItem(CONFIG.STORAGE_KEYS.SAVED_LOCATION);
     if (savedLoc) this.currentLocationId = savedLoc;
   },
@@ -71,7 +67,6 @@ const App = {
       this.currentLocationId = e.target.value;
       localStorage.setItem(CONFIG.STORAGE_KEYS.SAVED_LOCATION, this.currentLocationId);
       this.showToast(I18N.currentLang === 'bn' ? 'এলাকা পরিবর্তন করা হয়েছে।' : 'Location updated.', 'info');
-      // If we have active diagnosis, re-rank workers based on new location
       if (this.latestDiagnosis) {
         this.renderWorkerRecommendations(this.latestDiagnosis);
       }
@@ -100,19 +95,16 @@ const App = {
     this.selectedPresetId = presetId;
     const lang = I18N.currentLang || 'en';
 
-    // Populate problem text
     const textarea = document.getElementById('problemDescription');
     if (textarea) {
       textarea.value = lang === 'bn' ? preset.descriptionBn : preset.descriptionEn;
     }
 
-    // Populate category dropdown
     const catSelect = document.getElementById('categorySelect');
     if (catSelect) {
       catSelect.value = preset.category;
     }
 
-    // Populate image preview
     this.uploadedImageBase64 = preset.imageSvg;
     this.uploadedImageMime = 'image/svg+xml';
     this.renderImagePreview(preset.imageSvg, preset.titleEn);
@@ -137,24 +129,36 @@ const App = {
   clearImageUpload() {
     this.uploadedImageBase64 = null;
     this.selectedPresetId = null;
+    this.annotationPinPos = null;
     const previewContainer = document.getElementById('imagePreviewContainer');
     const uploadDefault = document.getElementById('uploadZoneDefault');
     const fileInput = document.getElementById('fileUploadInput');
+    const pin = document.getElementById('annotationMarkerPin');
 
     if (previewContainer && uploadDefault) {
       previewContainer.style.display = 'none';
       uploadDefault.style.display = 'flex';
     }
     if (fileInput) fileInput.value = '';
+    if (pin) pin.style.display = 'none';
   },
 
   initEventListeners() {
-    // Dropzone handlers
     const dropzone = document.getElementById('photoDropzone');
     const fileInput = document.getElementById('fileUploadInput');
 
     if (dropzone && fileInput) {
       dropzone.addEventListener('click', (e) => {
+        // If an image is already showing, place an annotation marker pin
+        const previewContainer = document.getElementById('imagePreviewContainer');
+        if (previewContainer && previewContainer.style.display === 'block') {
+          const rect = previewContainer.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          this.placeAnnotationPin(x, y);
+          return;
+        }
+
         if (!e.target.closest('#imagePreviewContainer') && !e.target.closest('.btn-upload-sub')) {
           fileInput.click();
         }
@@ -184,7 +188,6 @@ const App = {
       });
     }
 
-    // Price search & filter
     const priceSearch = document.getElementById('priceSearchInput');
     const priceCatFilter = document.getElementById('priceCatFilter');
 
@@ -201,6 +204,18 @@ const App = {
         PriceIndex.renderPriceTable('priceTableContainer', e.target.value, q);
       });
     }
+  },
+
+  placeAnnotationPin(xPercent, yPercent) {
+    const pin = document.getElementById('annotationMarkerPin');
+    if (!pin) return;
+    this.annotationPinPos = { x: xPercent, y: yPercent };
+    pin.style.left = `${xPercent}%`;
+    pin.style.top = `${yPercent}%`;
+    pin.style.display = 'block';
+
+    const lang = I18N.currentLang || 'en';
+    this.showToast(lang === 'bn' ? 'সমস্যার জায়গায় পিন বসানো হয়েছে!' : 'Diagnostic focus pin marked!', 'info');
   },
 
   handleFileSelect(file) {
@@ -298,9 +313,6 @@ const App = {
     this.runAiDiagnosis();
   },
 
-  /**
-   * Run Gemini Multimodal Problem Diagnosis
-   */
   async runAiDiagnosis() {
     const textarea = document.getElementById('problemDescription');
     const catSelect = document.getElementById('categorySelect');
@@ -315,7 +327,6 @@ const App = {
     const submitBtn = document.getElementById('btnSubmitAnalyze');
     const resultsSection = document.getElementById('resultsSection');
 
-    // UI Loading State
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
@@ -336,9 +347,7 @@ const App = {
       const diagnosis = response.diagnosis;
       this.latestDiagnosis = diagnosis;
 
-      // Render diagnostic breakdown
       this.renderDiagnosticResults(diagnosis);
-      // Render ranked workers
       this.renderWorkerRecommendations(diagnosis);
 
       if (resultsSection) {
@@ -364,7 +373,6 @@ const App = {
   renderDiagnosticResults(diag) {
     const lang = I18N.currentLang || 'en';
 
-    // Issue Name & Subtitle
     const titleEl = document.getElementById('diagIssueTitle');
     const subEl = document.getElementById('diagCategorySubtitle');
     const urgencyBadge = document.getElementById('diagUrgencyBadge');
@@ -389,7 +397,6 @@ const App = {
       urgencyBadge.innerHTML = urgencyText;
     }
 
-    // Safety Alert Box
     const safetyTextEl = document.getElementById('diagSafetyText');
     if (safetyTextEl) {
       safetyTextEl.textContent = lang === 'bn' 
@@ -397,7 +404,6 @@ const App = {
         : diag.safety_precautions_en;
     }
 
-    // Price Box
     const priceRangeEl = document.getElementById('diagPriceRange');
     if (priceRangeEl && diag.price_range_bdt) {
       const min = (diag.price_range_bdt.min || 1000).toLocaleString();
@@ -405,7 +411,6 @@ const App = {
       priceRangeEl.innerHTML = `<span class="price-currency">৳</span> ${min} – ${max}`;
     }
 
-    // Cost Breakdown List
     const breakdownEl = document.getElementById('diagCostBreakdownList');
     if (breakdownEl && diag.cost_breakdown) {
       breakdownEl.innerHTML = diag.cost_breakdown.map(item => `
@@ -416,7 +421,6 @@ const App = {
       `).join('');
     }
 
-    // Structured Job Scope
     const jobScopeEl = document.getElementById('diagJobScopeList');
     if (jobScopeEl) {
       const scopeText = lang === 'bn' ? (diag.job_description_bn || diag.job_description_en) : diag.job_description_en;
@@ -429,7 +433,6 @@ const App = {
       `).join('');
     }
 
-    // Questions to ask worker
     const questionsEl = document.getElementById('diagQuestionsList');
     if (questionsEl) {
       const qList = lang === 'bn' ? (diag.questions_to_ask_worker_bn || diag.questions_to_ask_worker_en) : diag.questions_to_ask_worker_en;
@@ -560,6 +563,13 @@ const App = {
     `).join('');
   },
 
+  handleProRegistration(e) {
+    e.preventDefault();
+    const lang = I18N.currentLang || 'en';
+    this.showToast(lang === 'bn' ? 'আবেদন জমা হয়েছে! আমাদের টিম ২৪ ঘণ্টার মধ্যে এনআইডি যাচাই করবে।' : 'Application Submitted! Our Dhaka team will verify your credentials within 24h.', 'success');
+    e.target.reset();
+  },
+
   copyJobScope() {
     if (!this.latestDiagnosis) return;
     const lang = I18N.currentLang || 'en';
@@ -575,12 +585,10 @@ const App = {
   switchTab(tabId) {
     this.currentTab = tabId;
 
-    // Update Nav Buttons
     document.querySelectorAll('.nav-item-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
     });
 
-    // Update View Sections
     document.querySelectorAll('.view-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === `section_${tabId}`);
     });
@@ -590,14 +598,13 @@ const App = {
     }
   },
 
-  // API Key Settings Modal
   openApiKeyModal() {
     const modal = document.getElementById('apiKeyModal');
     const input = document.getElementById('apiKeyInput');
     const modelSelect = document.getElementById('apiModelSelect');
 
     if (input) input.value = GeminiServiceAdvisor.getApiKey();
-    if (modelSelect) modelSelect.value = GeminiServiceAdvisor.model;
+    if (modelSelect) modelSelect.value = GeminiServiceAdvisor.getModel();
     if (modal) modal.classList.add('open');
   },
 
@@ -626,7 +633,6 @@ const App = {
     }
   },
 
-  // Toast Notification System
   showToast(message, type = 'info') {
     let stack = document.getElementById('toastStack');
     if (!stack) {
@@ -655,7 +661,6 @@ const App = {
 
 window.App = App;
 
-// Bootstrap on DOM load
 document.addEventListener('DOMContentLoaded', () => {
   App.init();
 });
