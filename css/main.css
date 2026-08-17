@@ -246,3 +246,383 @@ input, textarea, select {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* ===================================================================
+   SITE FOOTER
+   =================================================================== */
+.site-footer {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  padding: 3.5rem 0 0 0;
+  margin-top: 4rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-title {
+  font-size: 0.775rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links li a {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-links li a:hover {
+  color: var(--primary-600);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+/* ===================================================================
+   TRACKER SECTION — Timeline & Map
+   =================================================================== */
+.tracking-map-canvas {
+  background: #0b1120;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  min-height: 220px;
+}
+
+.tracker-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.tracker-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  opacity: 0.45;
+}
+
+.tracker-timeline-item.done,
+.tracker-timeline-item.active {
+  opacity: 1;
+}
+
+.tracker-timeline-bullet {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--bg-card-secondary);
+  border: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tracker-timeline-item.done .tracker-timeline-bullet {
+  background-color: var(--primary-600);
+  border-color: var(--primary-600);
+  color: white;
+}
+
+.tracker-timeline-item.active .tracker-timeline-bullet {
+  background-color: var(--amber-500);
+  border-color: var(--amber-500);
+  color: white;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+
+.tracker-timeline-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.tracker-timeline-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ===================================================================
+   DIGITAL WARRANTY CERTIFICATE
+   =================================================================== */
+.warranty-certificate {
+  background: linear-gradient(135deg, #f0fdfa, #ffffff);
+  border: 2px solid var(--primary-300);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  margin-top: 1rem;
+}
+
+[data-theme="dark"] .warranty-certificate {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(17, 26, 46, 0.95));
+  border-color: var(--primary-700);
+}
+
+.warranty-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.warranty-badge-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  background-color: var(--primary-600);
+  color: white;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===================================================================
+   PRICE INDEX TABLE SECTION
+   =================================================================== */
+.price-index-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  padding-top: 2.5rem;
+}
+
+.price-search-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-icon-pos {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.7rem 0.95rem 0.7rem 2.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-input);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.price-table-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.price-table thead th {
+  background-color: var(--bg-card-secondary);
+  padding: 0.85rem 1.15rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.price-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-fast);
+}
+
+.price-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.price-table tbody tr:hover {
+  background-color: var(--bg-card-secondary);
+}
+
+.price-table tbody td {
+  padding: 0.95rem 1.15rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.price-range-cell {
+  font-weight: 700;
+  color: var(--amber-700);
+}
+
+[data-theme="dark"] .price-range-cell {
+  color: var(--amber-400);
+}
+
+.workers-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--primary-100);
+  color: var(--primary-800);
+  border-radius: var(--radius-full);
+}
+
+[data-theme="dark"] .workers-count-badge {
+  background-color: rgba(20, 184, 166, 0.2);
+  color: var(--primary-300);
+}
+
+/* ===================================================================
+   SYMPTOM WIZARD SECTION
+   =================================================================== */
+.wizard-box {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem 0;
+}
+
+.wizard-step-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-md);
+}
+
+.wizard-step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.wizard-step-icon {
+  font-size: 2rem;
+}
+
+.wizard-step-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.wizard-options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.wizard-option-btn {
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-card-secondary);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wizard-option-btn:hover {
+  border-color: var(--primary-500);
+  background-color: var(--primary-50);
+  color: var(--primary-800);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .wizard-option-btn:hover {
+  background-color: rgba(20, 184, 166, 0.12);
+  color: var(--primary-300);
+}
+
+.wizard-progress-bar {
+  height: 4px;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-full);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.wizard-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-smooth);
+}
+
+/* ===================================================================
+   MISC UTILITY
+   =================================================================== */
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.results-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
