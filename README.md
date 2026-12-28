@@ -29,7 +29,7 @@ Customers across Bangladesh struggle to identify the correct technician or root 
 * 📸 **Multimodal Gemini AI Diagnosis**: Upload photos or describe problems via text or voice.
 * 🎙️ **Voice Recognition in Bangla & English**: Speak problems naturally using the browser microphone.
 * ⚡ **1-Click Preloaded Bangladesh Scenarios**: AC cooling failure, Frost fridge ice blockage, Concealed pipe leaks, Bike engine misfires, Office DB board sparking.
-* 👨‍🔧 **Sample Technician Directory (demo data)**: 30+ example profiles showing `NID Verified`, `Police Cleared`, `Gree Certified`, `Walton Expert`, and `BTEB Diploma` badges.
+* 👨‍🔧 **Sample Technician Directory (demo data)**: 14 example profiles showing `NID Verified`, `Police Cleared`, `Gree Certified`, `Walton Expert`, and `BTEB Diploma` badges.
 * 📍 **Live Dispatch & GPS Route Tracking Simulator**: Real-time canvas map tracking technician dispatch from booking to completion.
 * 🛡️ **30-Day Digital Warranty & Printable Invoice**: Digital certificate with unique booking reference ID (`SS-BD-2026-XXXXXX`).
 * ৳ **Bangladesh Market Price Index**: Transparent reference table for 50+ common repairs to prevent overcharging.
