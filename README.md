@@ -32,7 +32,7 @@ Customers across Bangladesh struggle to identify the correct technician or root 
 * 👨‍🔧 **Sample Technician Directory (demo data)**: 14 example profiles showing `NID Verified`, `Police Cleared`, `Gree Certified`, `Walton Expert`, and `BTEB Diploma` badges.
 * 📍 **Live Dispatch & GPS Route Tracking Simulator**: Real-time canvas map tracking technician dispatch from booking to completion.
 * 🛡️ **30-Day Digital Warranty & Printable Invoice**: Digital certificate with unique booking reference ID (`SS-BD-2026-XXXXXX`).
-* ৳ **Bangladesh Market Price Index**: Transparent reference table for 50+ common repairs to prevent overcharging.
+* ৳ **Bangladesh Market Price Index**: Transparent reference table for 15 common repairs to prevent overcharging.
 * 🧭 **Interactive Symptom Troubleshooter Wizard**: Step-by-step decision tree for users without a camera.
 * 🌐 **Dual Language (English & বাংলা)**: Full English and Bengali translation toggle.
 
