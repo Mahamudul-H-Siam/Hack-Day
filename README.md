@@ -1,10 +1,11 @@
 # ServiceSense AI — AI-Powered Service Advisor for Bangladesh 🇧🇩
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](https.mit-license.org)
 [![Google Gemini API](https://img.shields.io/badge/AI-Google%20Gemini%202.0-0d9488.svg)](https://aistudio.google.com)
 [![Bangladesh Market](https://img.shields.io/badge/Market-Bangladesh%20%28BDT%20%E0%A6%BF%29-f59e0b.svg)](#)
 
 > **Hackathon MVP Submission**: An AI-powered service advisor and verified technician marketplace tailored for Bangladesh households, vehicle owners, and small businesses.
+>
+> **Note:** This is a prototype. Technician profiles, ratings, verification badges and tracking are **demo data**, not real records.
 
 ---
 
@@ -19,7 +20,7 @@ Customers across Bangladesh struggle to identify the correct technician or root 
 2. **Safety Precaution Alert**: Immediate first-aid actions (e.g. circuit breaker isolation, water valve shutoff).
 3. **Transparent BDT (৳) Cost Estimate**: Fair market rate range across Dhaka, Chattogram, and Sylhet with itemized labor, diagnostic, and spare parts estimates.
 4. **Structured Job Description**: Auto-generates a clear work order scope for the technician.
-5. **Intelligent Worker Matching**: Ranks verified local technicians by skill relevance, neighborhood proximity, customer rating, pricing index, and immediate availability.
+5. **Intelligent Worker Matching**: Ranks sample technician profiles by skill relevance, neighborhood proximity, customer rating, pricing index, and immediate availability.
 
 ---
 
@@ -28,7 +29,7 @@ Customers across Bangladesh struggle to identify the correct technician or root 
 * 📸 **Multimodal Gemini AI Diagnosis**: Upload photos or describe problems via text or voice.
 * 🎙️ **Voice Recognition in Bangla & English**: Speak problems naturally using the browser microphone.
 * ⚡ **1-Click Preloaded Bangladesh Scenarios**: AC cooling failure, Frost fridge ice blockage, Concealed pipe leaks, Bike engine misfires, Office DB board sparking.
-* 👨‍🔧 **30+ Verified Bangladeshi Technicians**: Profiles with `NID Verified`, `Police Cleared`, `Gree Certified`, `Walton Expert`, and `BTEB Diploma` badges.
+* 👨‍🔧 **Sample Technician Directory (demo data)**: 30+ example profiles showing `NID Verified`, `Police Cleared`, `Gree Certified`, `Walton Expert`, and `BTEB Diploma` badges.
 * 📍 **Live Dispatch & GPS Route Tracking Simulator**: Real-time canvas map tracking technician dispatch from booking to completion.
 * 🛡️ **30-Day Digital Warranty & Printable Invoice**: Digital certificate with unique booking reference ID (`SS-BD-2026-XXXXXX`).
 * ৳ **Bangladesh Market Price Index**: Transparent reference table for 50+ common repairs to prevent overcharging.
@@ -71,7 +72,3 @@ Open `http://localhost:3000` in your web browser.
 *Note: If no API key is supplied, ServiceSense AI seamlessly runs using its built-in Bangladesh Domain Expert Diagnostic Engine.*
 
 ---
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
